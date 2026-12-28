@@ -1,0 +1,73 @@
+---
+layout: post
+title: I Built an App With Claude. It Has One User.
+comments: true
+---
+
+At 11:21 on a Monday night, I committed a fix with the words "prod data loss incident" in the
+message. The app was ten days old.
+
+Five days earlier, I'd added a rule for Claude: never delete the database to fix a schema mismatch.
+Write a migration instead. So we wrote a migration. The migration deleted the data.
+
+Fortunately, it was early enough that nothing real was lost. By midnight the app had backups. By
+three in the morning it had remote copies, named snapshots, and a restore that actually worked,
+which the first version didn't.
+
+---
+
+The app is [My Friend's Boat][mfb]. I have a boat, and planning a day on it takes about thirty
+texts. Now I make a trip page, share one link, and people RSVP without creating an account.
+
+I made 341 commits in the first month, nearly all of them with Claude. It was fast. It was also
+confidently wrong at times, and so was I. We spent about fourteen commits chasing a live-update bug
+through the server configuration, and built a separate service just to isolate it. It was a Chrome
+extension on my test machine.
+
+Every time something hurt, I added a rule. No `SELECT *`, because it silently swapped two columns.
+No `git add .`, because it committed secrets. That file is now the most honest history of the
+project.
+
+Then the weather warmed up, and I stopped coding and went boating.
+
+---
+
+In December, a security audit found that anyone could trigger admin actions without logging in.
+Guests could impersonate each other by editing a cookie. An admin account meant for fresh installs
+was sitting in production with the password `changeme`. Luckily, nobody had ever used it.
+
+Here's the part that stings: that wasn't the first audit. We did one in March. It found real
+problems, and we fixed them. It also looked at the carpool API and called one finding a false
+positive, because a secret token kept outsiders away. The token was never set in production. The API
+had been answering anyone who asked.
+
+So we fixed everything serious from December, and then I had a fresh agent look, one that hadn't seen
+any of the earlier work. Three days after the second audit, it found a way to take over any
+logged-in account with a single click. Mine included.
+
+I had tests, too. I like tests; [I've written about them][docs]. But a test only checks the question
+you thought to ask, and an audit is only as good as what it takes for granted.
+
+Claude helped me write those holes, and then helped me find and close them. It's very good at
+answering. The asking is still my job.
+
+---
+
+So now it's built, it's backed up, and it's a good deal safer. It has one user. Me. One other person
+signed up, and never planned a trip.
+
+I posted it on Facebook and heard nothing. Reddit said it was a great idea. Building it took a
+month. Finding a second person who needs it is taking considerably longer, and no amount of code is
+going to fix that.
+
+I'm fine with one user. I built it to learn, I learned, and I use it. But it exists now, and I'd
+like to see what else it could be.
+
+If you have a boat, I'm looking for user number two.
+
+---
+
+*This post was drafted with the help of Claude.*
+
+[mfb]: https://myfriendsboat.app
+[docs]: /2026/08/06/living-documentation.html
